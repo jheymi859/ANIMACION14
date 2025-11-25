@@ -1,0 +1,479 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* --- Paleta de Colores para Calzado de Dama --- */
+    --color-principal: #800020; /* Borgoña Oscuro (Elegancia) */
+    --color-secundario: #E9D18A; /* Dorado Suave/Champagne (Brillo/Lujo) */
+    --color-acento: #DDA0DD; /* Ciruela/Rosa Palo (Feminidad) */
+    --color-texto-claro: #FFFFFF;
+    --color-texto-oscuro: #333333;
+    /* ----------------------------------------------- */
+}
+
+body {
+    line-height: 1.6;
+    background-color: #fcfcfc; /* Fondo Blanco Suave (más limpio que FFE5B4) */
+    font-family: 'Arial', sans-serif;
+    color: var(--color-texto-oscuro);
+}
+
+/* ********************** */
+/* * BARRA DE NAVEGACIÓN SUPERIOR (nav-sec) */
+/* ********************** */
+.nav-sec {
+    display: flex;
+    justify-content: space-between; /* Alineación a los extremos */
+    align-items: center;
+    padding: 1rem 3rem;
+    height: auto;
+    background-color: var(--color-principal); /* Borgoña Oscuro como fondo */
+    color: var(--color-texto-claro);
+    /* Se quita el borde inferior color vino */
+}
+
+.nav-sec__logo p {
+    color: var(--color-secundario); /* Dorado Suave */
+    font-size: 1.8rem;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+}
+
+.nav-sec__logo p:hover {
+    transform: scale(1.05);
+}
+
+.nav-sec__lista {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-sec__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-sec__link {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    color: var(--color-texto-claro);
+    /* Eliminación de outline y tamaño fijo para simplificar */
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-sec__link:hover {
+    color: var(--color-secundario); /* Resaltar en dorado */
+}
+
+.nav-sec__icon {
+    font-size: 2rem !important;
+}
+
+.nav-sec__icon--cart:hover {
+    transform: scale(1.3);
+}
+
+.nav-sec__icon--person:hover {
+    opacity: 1 !important;
+    color: var(--color-acento) !important;
+}
+
+
+/* **************************** */
+/* * BANNER PRINCIPAL (hero-banner) y Animaciones de Logo */
+/* **************************** */
+.hero-banner {
+    position: relative;
+    padding: 30px 0;
+    overflow: hidden; /* Para contener animaciones */
+}
+
+.hero-banner__content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    /* Se elimina el borde inferior color vino del logo original */
+}
+
+.hero-banner__imagen-container {
+    width: 150px;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 40px;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    background-color: var(--color-acento);
+}
+
+.hero-banner__img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.hero-banner__parrafo1,
+.hero-banner__parrafo2 {
+    font-size: 3rem;
+    font-weight: bold;
+    position: relative;
+    opacity: 0;
+}
+
+.hero-banner__parrafo1 {
+    color: var(--color-principal);
+    animation: slideInLeft 1s ease-out forwards;
+}
+
+.hero-banner__parrafo2 {
+    color: var(--color-secundario);
+    animation: slideInRight 1s ease-out forwards;
+}
+
+/* Animaciones del banner principal */
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Las animaciones de .logo__item y .logo__item2 (esferas) han sido removidas
+    porque no contribuyen a un diseño moderno y son difíciles de posicionar sin el CSS original completo. */
+
+/* **************************** */
+/* * BARRA DE NAVEGACIÓN PRINCIPAL (nav-principal - antes .enlaces) */
+/* **************************** */
+.nav-principal {
+    display: flex;
+    justify-content: space-around;
+    padding: 1.5rem 0;
+    background-color: var(--color-texto-claro);
+    border-top: 1px solid #eee;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.menu {
+    position: relative;
+    text-align: center;
+}
+
+.menu span {
+    display: block;
+    padding: 10px 15px;
+    background-color: var(--color-acento);
+    color: var(--color-texto-claro);
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.menu span:hover {
+    background-color: var(--color-principal);
+    box-shadow: 0 5px 15px var(--color-principal);
+}
+
+.submenu {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    max-height: 0;
+    overflow: hidden;
+    background-color: var(--color-texto-claro);
+    border: 1px solid var(--color-principal);
+    border-top: none;
+    z-index: 10;
+    transition: max-height 0.4s ease-out;
+    margin-top: 5px;
+    min-width: 150px;
+}
+
+.submenu a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: var(--color-principal);
+    transition: background-color 0.3s;
+}
+
+.submenu a:hover {
+    background-color: var(--color-acento);
+    color: var(--color-texto-claro);
+}
+
+.menu:hover .submenu {
+    max-height: 200px;
+}
+
+/* ******************************************* */
+/* * SECCIÓN DE PRODUCTOS (productos) */
+/* ******************************************* */
+.productos {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.productos__titulo {
+    margin-bottom: 2.5rem;
+    font-size: 2.8rem;
+    color: var(--color-principal);
+    text-transform: uppercase;
+}
+
+.productos__lista {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 3rem; /* Aumento de gap para separación */
+}
+
+/* ESTILO INICIAL: Tarjeta Circular al aparecer */
+.productos__item {
+    width: 300px;
+    height: 300px; /* Tamaño fijo para la forma inicial */
+    list-style: none;
+    padding: 2rem;
+    border: 3px solid var(--color-secundario);
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    
+    /* Propiedad clave para iniciar circular */
+    border-radius: 50%; 
+    
+    /* Animación de entrada y forma */
+    animation: revealCard 1.5s ease-out forwards;
+    opacity: 0; /* Inicia invisible */
+    transition: all 0.5s ease;
+}
+
+/* Animación para aparecer y transformarse de circular a rectangular */
+@keyframes revealCard {
+    0% {
+        opacity: 0;
+        border-radius: 50%;
+        transform: scale(0.5);
+        background-color: var(--color-acento);
+    }
+    70% {
+        opacity: 1;
+        border-radius: 50%;
+        transform: scale(1.1);
+        background-color: var(--color-texto-claro);
+    }
+    100% {
+        opacity: 1;
+        border-radius: 15px; /* Forma final */
+        transform: scale(1);
+        width: 300px;
+        height: auto; /* Altura auto para el contenido */
+        background-color: var(--color-texto-claro);
+    }
+}
+
+/* Se añaden delays para una aparición escalonada */
+.productos__item:nth-child(1) { animation-delay: 0s; }
+.productos__item:nth-child(2) { animation-delay: 0.2s; }
+.productos__item:nth-child(3) { animation-delay: 0.4s; }
+.productos__item:nth-child(4) { animation-delay: 0.6s; }
+.productos__item:nth-child(5) { animation-delay: 0.8s; }
+.productos__item:nth-child(6) { animation-delay: 1.0s; }
+
+
+.productos__item:hover {
+    box-shadow: 0 10px 20px rgba(128, 0, 32, 0.3); /* Sombra suave de Borgoña */
+    transform: translateY(-5px);
+}
+
+/* Reset de la animación original que movía el elemento */
+@keyframes moverYcolor {
+    from { transform: translateX(0); background-color: var(--color-texto-claro); }
+    to { transform: translateX(0); background-color: var(--color-texto-claro); }
+}
+
+
+.productos__img {
+    width: 150px; /* Reducción de imagen para mejor estética */
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    animation: none; /* Se quita la animación de girar en el producto */
+}
+
+.productos__nombre {
+    font-size: 1.4rem;
+    color: var(--color-principal);
+    margin-bottom: 0.5rem;
+}
+
+.productos__texto {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.8rem;
+}
+
+.productos__precio {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--color-secundario);
+    background-color: var(--color-principal);
+    padding: 5px 15px;
+    border-radius: 5px;
+}
+
+.productos__icon {
+    font-size: 2.5rem !important;
+    color: var(--color-principal);
+    /* Se mantiene la animación de color para el ícono */
+    animation-name: cambiaColor;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    cursor: pointer;
+}
+@keyframes cambiaColor {
+    from { color: var(--color-acento); }
+    to { color: var(--color-secundario); }
+}
+
+
+/* ************************** */
+/* * SECCIÓN DE OFERTA (offer-banner - antes .banner) */
+/* ************************** */
+.offer-banner {
+    background: var(--color-principal);
+    padding: 20px;
+    font-size: 24px;
+    text-align: center;
+    position: relative;
+    color: var(--color-secundario);
+    text-transform: uppercase;
+    animation: moverbanner 1s ease-out forwards; /* Animación más rápida */
+}
+
+@keyframes moverbanner {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+
+/* ************************** */
+/* * SECCIÓN DE CONTACTO RÁPIDO (contacto-rapido - antes .numeros) */
+/* ************************** */
+.contacto-rapido {
+    padding: 3rem 1rem;
+    text-align: center;
+    background-color: var(--color-acento);
+}
+
+.contacto-rapido__titulo {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-principal);
+}
+
+.contacto-rapido__conten {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.contacto-rapido__box {
+    width: 150px;
+    height: 50px;
+    background: var(--color-principal);
+    color: var(--color-texto-claro);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    opacity: 0;
+
+    /* Combinación de animaciones para una aparición limpia */
+    animation: aparecerContacto 0.5s ease forwards;
+}
+
+/* Ajuste de delays para aparición secuencial */
+.contacto-rapido__box:nth-child(1) { animation-delay: 0.1s; }
+.contacto-rapido__box:nth-child(2) { animation-delay: 0.3s; }
+.contacto-rapido__box:nth-child(3) { animation-delay: 0.5s; }
+.contacto-rapido__box:nth-child(4) { animation-delay: 0.7s; }
+
+/* Se quitan las animaciones de girar y cambiar color para un efecto más profesional */
+@keyframes aparecerContacto {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* ************************** */
+/* * FOOTER */
+/* ************************** */
+.footer {
+    background-color: var(--color-texto-oscuro); /* Fondo oscuro para contraste */
+    color: var(--color-texto-claro);
+    padding: 3rem 2rem;
+    text-align: center;
+}
+.footer__contenedor {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-top: 3px solid var(--color-secundario); /* Borde dorado */
+    border-bottom: 0.2rem solid var(--color-secundario);
+}
+
+.footer__nav {
+    margin: 1rem;
+}
+
+.footer__titulo {
+    font-size: 1.4rem;
+    color: var(--color-acento); /* Rosa Palo para títulos */
+    margin-bottom: 1rem;
+}
+.footer__lista {
+    list-style: none;
+    text-align: left;
+    padding: 0;
+}
+.footer__link {
+    text-decoration: none;
+    color: var(--color-texto-claro);
+    display: block;
+    margin-bottom: 0.5rem;
+    transition: color 0.3s;
+}
+
+.footer__link:hover {
+    color: var(--color-secundario);
+}
+
+.footer__copy {
+    font-size: 0.9rem;
+    color: #999;
+    margin-top: 1rem;
+}
